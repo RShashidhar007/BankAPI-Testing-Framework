@@ -1,0 +1,73 @@
+{
+  "suites": [
+    {
+      "module": "banking-backend",
+      "name": "in.bankqa.bank.ServiceTest",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 14.398
+    },
+    {
+      "module": "banking-backend",
+      "name": "in.bankqa.bank.SqlServerIntegrationTest",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 126.525
+    },
+    {
+      "module": "api-automation",
+      "name": "TestSuite",
+      "total": 114,
+      "passed": 114,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 94.724
+    },
+    {
+      "module": "database-testing",
+      "name": "TestSuite",
+      "total": 35,
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 46.354
+    }
+  ],
+  "java": {
+    "total": 162,
+    "passed": 162,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 282.001
+  },
+  "coverage": {
+    "INSTRUCTION": {
+      "covered": 1081,
+      "total": 2010,
+      "percent": 53.78
+    },
+    "BRANCH": {
+      "covered": 32,
+      "total": 90,
+      "percent": 35.56
+    },
+    "LINE": {
+      "covered": 219,
+      "total": 367,
+      "percent": 59.67
+    }
+  },
+  "newman": {
+    "durationMs": 6621,
+    "total": 127,
+    "passed": 127,
+    "failed": 0,
+    "skipped": 0,
+    "requests": 40,
+    "errors": 0
+  }
+}

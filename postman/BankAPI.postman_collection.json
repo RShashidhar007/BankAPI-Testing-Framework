@@ -1,0 +1,1428 @@
+{
+  "info": {
+    "name": "BankAPI | INR banking workflows",
+    "description": "Run folders in order against your local BankQA instance. Variables live only in the collection runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^http:\\/\\/(localhost|127\\.0\\.0\\.1):[0-9]+$/.test(pm.environment.get('baseUrl'))) { pm.execution.skipRequest(); throw Error('Local BankAPI only'); }"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Service readiness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/actuator/health"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('initial',pm.iterationData.get('initial')||100);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('status matches',()=>pm.expect(j.status).to.eql(\"UP\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{emailA}}\",\"password\":\"{{customerPassword}}\",\"fullName\":\"Test Customer A\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('emailA','pm-'+pm.variables.replaceIn('{{$guid}}')+'@bankqa.test');",
+                  "pm.variables.set('customerPassword','Qa9'+pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.variables.set('customerA',j.id);",
+                  "pm.test('Captured customerA',()=>pm.expect(j.id).to.be.a('number'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{emailA}}\",\"password\":\"{{customerPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.variables.set('tokenA',j.token);",
+                  "pm.test('Captured tokenA',()=>pm.expect(j.token).to.be.a('string'));",
+                  "pm.test('user.role matches',()=>pm.expect(j.user.role).to.eql(\"CUSTOMER\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{emailB}}\",\"password\":\"{{customerPassword}}\",\"fullName\":\"Test Customer B\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('emailB','pm-'+pm.variables.replaceIn('{{$guid}}')+'@bankqa.test');",
+                  "pm.variables.set('customerPassword','Qa9'+pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.variables.set('customerB',j.id);",
+                  "pm.test('Captured customerB',()=>pm.expect(j.id).to.be.a('number'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{emailB}}\",\"password\":\"{{customerPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.variables.set('tokenB',j.token);",
+                  "pm.test('Captured tokenB',()=>pm.expect(j.token).to.be.a('string'));",
+                  "pm.test('user.role matches',()=>pm.expect(j.user.role).to.eql(\"CUSTOMER\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login QA admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@bankqa.test\",\"password\":\"{{adminPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.variables.set('adminToken',j.token);",
+                  "pm.test('Captured adminToken',()=>pm.expect(j.token).to.be.a('string'));",
+                  "pm.test('user.role matches',()=>pm.expect(j.user.role).to.eql(\"ADMIN\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Authenticated role",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('role matches',()=>pm.expect(j.role).to.eql(\"CUSTOMER\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Own profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/customers/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('fullName matches',()=>pm.expect(j.fullName).to.eql(\"Test Customer A\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rename A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/customers/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\":\"Riya Demo\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('fullName matches',()=>pm.expect(j.fullName).to.eql(\"Riya Demo\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Open A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.variables.set('accountA',j.id);",
+                  "pm.test('Captured accountA',()=>pm.expect(j.id).to.be.a('number'));",
+                  "pm.test('balance matches',()=>pm.expect(j.balance).to.eql(0));",
+                  "pm.test('currency matches',()=>pm.expect(j.currency).to.eql(\"INR\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Open B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenB}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.variables.set('accountB',j.id);",
+                  "pm.test('Captured accountB',()=>pm.expect(j.id).to.be.a('number'));",
+                  "pm.test('balance matches',()=>pm.expect(j.balance).to.eql(0));",
+                  "pm.test('currency matches',()=>pm.expect(j.currency).to.eql(\"INR\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My accounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('Page structure',()=>{pm.expect(j.items).to.be.an('array');pm.expect(j.total).to.be.at.least(1);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View account",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts/{{accountA}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('status matches',()=>pm.expect(j.status).to.eql(\"ACTIVE\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Deposits",
+      "item": [
+        {
+          "name": "Admin funds A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/deposit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountId\":{{accountA}},\"amount\":{{initial}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('kind matches',()=>pm.expect(j.kind).to.eql(\"DEPOSIT\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify A INR 100",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts/{{accountA}}/balance"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('balance matches',()=>pm.expect(j.balance).to.eql(100));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Withdrawals",
+      "item": [
+        {
+          "name": "Debit A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/withdraw",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountId\":{{accountA}},\"amount\":20}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('kind matches',()=>pm.expect(j.kind).to.eql(\"WITHDRAWAL\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify A INR 80",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts/{{accountA}}/balance"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('balance matches',()=>pm.expect(j.balance).to.eql(80));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Transfers",
+      "item": [
+        {
+          "name": "Transfer A to B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{requestKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/transfer",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"sourceId\":{{accountA}},\"destinationId\":{{accountB}},\"amount\":30}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('requestKey',pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.variables.set('receipt',j.id);",
+                  "pm.test('Captured receipt',()=>pm.expect(j.id).to.be.a('number'));",
+                  "pm.test('kind matches',()=>pm.expect(j.kind).to.eql(\"TRANSFER\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Repeat key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{requestKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/transfer",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"sourceId\":{{accountA}},\"destinationId\":{{accountB}},\"amount\":30}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('Original receipt',()=>pm.expect(j.id).to.eql(Number(pm.variables.get('receipt'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify A INR 50",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts/{{accountA}}/balance"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('balance matches',()=>pm.expect(j.balance).to.eql(50));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify B INR 30",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenB}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts/{{accountB}}/balance"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('balance matches',()=>pm.expect(j.balance).to.eql(30));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Receiver sees receipt",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenB}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/{{receipt}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('amount matches',()=>pm.expect(j.amount).to.eql(30));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sender history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts/{{accountA}}/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('Page structure',()=>{pm.expect(j.items).to.be.an('array');pm.expect(j.total).to.be.at.least(1);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Beneficiaries",
+      "item": [
+        {
+          "name": "Save B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/beneficiaries",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountId\":{{accountB}},\"nickname\":\"Test B\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.variables.set('payee',j.id);",
+                  "pm.test('Captured payee',()=>pm.expect(j.id).to.be.a('number'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Saved accounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/beneficiaries"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('Page structure',()=>{pm.expect(j.items).to.be.an('array');pm.expect(j.total).to.be.at.least(1);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove B",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/beneficiaries/{{payee}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204',()=>pm.response.to.have.status(204));",
+                  "pm.test('No response body',()=>pm.expect(pm.response.text()).to.equal(''));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        {
+          "name": "Customer page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/customers?size=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('Page structure',()=>{pm.expect(j.items).to.be.an('array');pm.expect(j.total).to.be.at.least(1);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lookup A",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/customers/{{customerA}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('fullName matches',()=>pm.expect(j.fullName).to.eql(\"Riya Demo\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Global receipts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('Page structure',()=>{pm.expect(j.items).to.be.an('array');pm.expect(j.total).to.be.at.least(1);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Audit trail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/audit-logs"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('Page structure',()=>{pm.expect(j.items).to.be.an('array');pm.expect(j.total).to.be.at.least(1);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Negative Testing",
+      "item": [
+        {
+          "name": "Overdraft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/withdraw",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountId\":{{accountA}},\"amount\":51}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('code matches',()=>pm.expect(j.code).to.eql(\"INSUFFICIENT_FUNDS\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Customer deposit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/deposit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountId\":{{accountA}},\"amount\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('code matches',()=>pm.expect(j.code).to.eql(\"FORBIDDEN\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing bearer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('code matches',()=>pm.expect(j.code).to.eql(\"UNAUTHORIZED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify A INR 50",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts/{{accountA}}/balance"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('balance matches',()=>pm.expect(j.balance).to.eql(50));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "End-to-End Workflows",
+      "item": [
+        {
+          "name": "Set INACTIVE",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/accounts/{{accountA}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"INACTIVE\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('status matches',()=>pm.expect(j.status).to.eql(\"INACTIVE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Suspended debit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/withdraw",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountId\":{{accountA}},\"amount\":5}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('code matches',()=>pm.expect(j.code).to.eql(\"CONFLICT\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify A INR 50",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts/{{accountA}}/balance"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('balance matches',()=>pm.expect(j.balance).to.eql(50));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set ACTIVE",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/accounts/{{accountA}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"ACTIVE\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('status matches',()=>pm.expect(j.status).to.eql(\"ACTIVE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Debit after activation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/transactions/withdraw",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountId\":{{accountA}},\"amount\":5}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('amount matches',()=>pm.expect(j.amount).to.eql(5));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify A INR 45",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenA}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts/{{accountA}}/balance"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const j=pm.response.json();",
+                  "pm.test('JSON object',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('json');pm.expect(j).to.be.an('object');});",
+                  "pm.test('balance matches',()=>pm.expect(j.balance).to.eql(45));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

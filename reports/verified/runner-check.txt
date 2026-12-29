@@ -1,0 +1,10 @@
+ Image bankqa-tests Built
+BankQA test run c5fda589f38d
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 105.1 s -- in in.bankqa.qa.TransferTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+remaining_runner_users
+----------------------
+0
+
+(1 rows affected)

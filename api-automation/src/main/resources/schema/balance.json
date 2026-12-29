@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": [
+    "accountId",
+    "balance",
+    "currency"
+  ],
+  "properties": {
+    "accountId": {
+      "type": "integer"
+    },
+    "balance": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "INR"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

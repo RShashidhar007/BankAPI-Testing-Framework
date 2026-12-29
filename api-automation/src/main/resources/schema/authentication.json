@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": [
+    "token",
+    "expiresIn",
+    "user"
+  ],
+  "properties": {
+    "token": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expiresIn": {
+      "type": "integer"
+    },
+    "user": {
+      "type": "object",
+      "required": [
+        "id",
+        "email",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "email": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "ADMIN",
+            "CUSTOMER"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

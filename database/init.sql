@@ -1,0 +1,9 @@
+IF DB_ID(N'BankQA_DB') IS NULL
+BEGIN
+    CREATE DATABASE BankQA_DB;
+END;
+GO
+USE BankQA_DB;
+GO
+SELECT DB_NAME() AS dedicated_database;
+GO

@@ -1,0 +1,17 @@
+2026-12-28T16:04:07.946385800Z START in.bankqa.db.WorkflowTest.exactReplay
+2026-12-28T16:04:08.142911300Z POST /auth/register [redacted] -> 201 188ms [redacted]
+2026-12-28T16:04:08.330156200Z POST /auth/login [redacted] -> 200 174ms [redacted]
+2026-12-28T16:04:08.396964800Z POST /accounts {} -> 201 41ms {"id":370,"accountNumber":"1c1a2b3409c241969cd00ff9eaeb37ef","status":"ACTIVE","balance":0.00,"currency":"INR"}
+2026-12-28T16:04:08.467787400Z POST /transactions/deposit Cash[accountId=370, amount=40] -> 200 45ms {"id":275,"kind":"DEPOSIT","sourceId":null,"destinationId":370,"amount":40.00,"status":"POSTED","createdAt":"2026-12-28T16:04:08.442437"}
+2026-12-28T16:04:08.674176600Z POST /auth/register [redacted] -> 201 195ms [redacted]
+2026-12-28T16:04:09.029065800Z POST /auth/login [redacted] -> 200 342ms [redacted]
+2026-12-28T16:04:09.085977600Z POST /accounts {} -> 201 36ms {"id":371,"accountNumber":"3992de022294499580bf65bc3817bb16","status":"ACTIVE","balance":0.00,"currency":"INR"}
+2026-12-28T16:04:09.278928Z POST /transactions/transfer Transfer[sourceId=370, destinationId=371, amount=10] -> 200 119ms {"id":276,"kind":"TRANSFER","sourceId":370,"destinationId":371,"amount":10.00,"status":"POSTED","createdAt":"2026-12-28T16:04:09.248046"}
+2026-12-28T16:04:09.361334700Z POST /transactions/transfer Transfer[sourceId=370, destinationId=371, amount=10] -> 200 39ms {"id":276,"kind":"TRANSFER","sourceId":370,"destinationId":371,"amount":10.00,"status":"POSTED","createdAt":"2026-12-28T16:04:09.248046"}
+2026-12-28T16:04:09.447750800Z GET /accounts/370/balance  -> 200 47ms {"accountId":370,"balance":30.00,"currency":"INR"}
+2026-12-28T16:04:09.556185100Z JDBC SELECT balance FROM Accounts WHERE id=? -> 30.00
+2026-12-28T16:04:09.624377Z GET /accounts/371/balance  -> 200 57ms {"accountId":371,"balance":10.00,"currency":"INR"}
+2026-12-28T16:04:09.696918600Z JDBC SELECT balance FROM Accounts WHERE id=? -> 10.00
+2026-12-28T16:04:09.748020300Z JDBC SELECT COUNT(*) FROM Transactions WHERE source_id=? -> 1
+2026-12-28T16:04:09.799329400Z JDBC SELECT transaction_id FROM TransferRequests WHERE user_id=? AND request_key=? -> 276
+2026-12-28T16:04:09.804036700Z PASS in.bankqa.db.WorkflowTest.exactReplay

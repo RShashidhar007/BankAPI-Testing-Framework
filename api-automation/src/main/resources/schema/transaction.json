@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": [
+    "id",
+    "sourceId",
+    "destinationId",
+    "kind",
+    "status",
+    "amount",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "sourceId": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "destinationId": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "DEPOSIT",
+        "WITHDRAWAL",
+        "TRANSFER"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "amount": {
+      "type": "number"
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

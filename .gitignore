@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+**/target/
+**/node_modules/
+**/allure-results/
+.idea/
+*.iml
+.vscode/
+.work/
+*.log
+*.inspect.ndjson
+*.zip
+reports/*
+!reports/README.md
+!reports/verified/
+.DS_Store

@@ -1,0 +1,14 @@
+[ERROR] Tests run: 114, Failures: 7, Errors: 0, Skipped: 0, Time elapsed: 596.3 s <<< FAILURE! -- in TestSuite
+[ERROR] Tests run: 114, Failures: 7, Errors: 0, Skipped: 0
+[INFO] database-testing ................................... SKIPPED
+{
+  "module": "database-testing",
+  "name": "TestSuite",
+  "total": 35,
+  "passed": 35,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 101.953
+}
+Prior XML suites in isolated copy = 4
+Retained XML suites after reactor clean = 0

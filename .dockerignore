@@ -1,0 +1,8 @@
+*
+!pom.xml
+!banking-backend/
+!api-automation/
+!database-testing/
+!database/
+**/target/
+**/.env

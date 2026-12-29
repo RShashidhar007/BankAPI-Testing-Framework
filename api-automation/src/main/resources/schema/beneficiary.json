@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": [
+    "id",
+    "accountId",
+    "nickname"
+  ],
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "accountId": {
+      "type": "integer"
+    },
+    "nickname": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

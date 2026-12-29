@@ -1,0 +1,74 @@
+name: bankqa
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD:?run setup}
+    ports:
+      - "127.0.0.1:${DB_PORT:-1434}:1433"
+    volumes:
+      - bankqa-data:/var/opt/mssql
+      - ./database:/scripts:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'SQLCMDPASSWORD="$$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -Q "SELECT 1" -b']
+      interval: 5s
+      timeout: 5s
+      retries: 36
+      start_period: 15s
+  init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      sql:
+        condition: service_healthy
+    environment:
+      SQLCMDPASSWORD: ${DB_PASSWORD:?run setup}
+    volumes:
+      - ./database:/scripts:ro
+    entrypoint: ["/opt/mssql-tools18/bin/sqlcmd","-S","sql","-U","sa","-C","-b","-i","/scripts/init.sql"]
+  backend:
+    build:
+      context: banking-backend
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    environment:
+      DB_HOST: sql
+      DB_PORT: 1433
+      DB_PASSWORD: ${DB_PASSWORD:?run setup}
+      SPRING_PROFILES_ACTIVE: qa
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?run setup}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?run setup}
+      JWT_SECRET: ${JWT_SECRET:?run setup}
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080 && printf 'GET /actuator/health HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && grep -q '200' <&3"]
+      interval: 5s
+      timeout: 6s
+      retries: 36
+      start_period: 25s
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: api-automation/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BASE_URL: http://backend:8080
+      DB_HOST: sql
+      DB_PORT: 1433
+      DB_PASSWORD: ${DB_PASSWORD:?run setup}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?run setup}
+      JWT_SECRET: ${JWT_SECRET:?run setup}
+      BANKQA_COMPOSE: "true"
+    volumes:
+      - bankqa-maven:/root/.m2
+      - ./reports/container-api:/work/api-automation/target
+      - ./reports/container-db:/work/database-testing/target
+volumes:
+  bankqa-data:
+  bankqa-maven:

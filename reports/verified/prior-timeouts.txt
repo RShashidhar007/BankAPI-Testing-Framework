@@ -1,0 +1,7 @@
+2026-12-28T15:53:13.497269400Z FAIL in.bankqa.qa.CustomerTest.pagination SocketTimeoutException
+2026-12-28T15:54:06.945153100Z FAIL in.bankqa.qa.CustomerTest.persist SocketTimeoutException
+2026-12-28T15:54:33.767150200Z FAIL in.bankqa.qa.CustomerTest.readOwn SocketTimeoutException
+2026-12-28T15:54:55.398045Z FAIL in.bankqa.qa.CustomerTest.rename SocketTimeoutException
+2026-12-28T15:55:18.280479200Z FAIL in.bankqa.qa.CustomerTest.requiredName SocketTimeoutException
+2026-12-28T15:56:02.050394400Z FAIL in.bankqa.qa.CustomerTest.sorting SocketTimeoutException
+2026-12-28T15:56:36.063407200Z FAIL in.bankqa.qa.CustomerTest.tooLong SocketTimeoutException

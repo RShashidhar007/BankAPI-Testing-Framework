@@ -1,0 +1,878 @@
+{
+  "durationMs": 6621,
+  "total": 127,
+  "passed": 127,
+  "failed": 0,
+  "skipped": 0,
+  "errors": [],
+  "requests": [
+    {
+      "name": "Service readiness",
+      "method": "GET",
+      "path": "/actuator/health",
+      "status": 200,
+      "ms": 97,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "status matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Register A",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 201,
+      "ms": 206,
+      "checks": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Captured customerA",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login A",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "ms": 215,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Captured tokenA",
+          "passed": true
+        },
+        {
+          "name": "user.role matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Register B",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 201,
+      "ms": 285,
+      "checks": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Captured customerB",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login B",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "ms": 183,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Captured tokenB",
+          "passed": true
+        },
+        {
+          "name": "user.role matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login QA admin",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "ms": 190,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Captured adminToken",
+          "passed": true
+        },
+        {
+          "name": "user.role matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Authenticated role",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "ms": 17,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "role matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Own profile",
+      "method": "GET",
+      "path": "/api/v1/customers/me",
+      "status": 200,
+      "ms": 43,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "fullName matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Rename A",
+      "method": "PUT",
+      "path": "/api/v1/customers/me",
+      "status": 200,
+      "ms": 42,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "fullName matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Open A",
+      "method": "POST",
+      "path": "/api/v1/accounts",
+      "status": 201,
+      "ms": 30,
+      "checks": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Captured accountA",
+          "passed": true
+        },
+        {
+          "name": "balance matches",
+          "passed": true
+        },
+        {
+          "name": "currency matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Open B",
+      "method": "POST",
+      "path": "/api/v1/accounts",
+      "status": 201,
+      "ms": 74,
+      "checks": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Captured accountB",
+          "passed": true
+        },
+        {
+          "name": "balance matches",
+          "passed": true
+        },
+        {
+          "name": "currency matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "My accounts",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "ms": 260,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Page structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "View account",
+      "method": "GET",
+      "path": "/api/v1/accounts/373",
+      "status": 200,
+      "ms": 28,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "status matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Admin funds A",
+      "method": "POST",
+      "path": "/api/v1/transactions/deposit",
+      "status": 200,
+      "ms": 33,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "kind matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify A INR 100",
+      "method": "GET",
+      "path": "/api/v1/accounts/373/balance",
+      "status": 200,
+      "ms": 119,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "balance matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Debit A",
+      "method": "POST",
+      "path": "/api/v1/transactions/withdraw",
+      "status": 200,
+      "ms": 38,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "kind matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify A INR 80",
+      "method": "GET",
+      "path": "/api/v1/accounts/373/balance",
+      "status": 200,
+      "ms": 25,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "balance matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Transfer A to B",
+      "method": "POST",
+      "path": "/api/v1/transactions/transfer",
+      "status": 200,
+      "ms": 59,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Captured receipt",
+          "passed": true
+        },
+        {
+          "name": "kind matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Repeat key",
+      "method": "POST",
+      "path": "/api/v1/transactions/transfer",
+      "status": 200,
+      "ms": 27,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Original receipt",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify A INR 50",
+      "method": "GET",
+      "path": "/api/v1/accounts/373/balance",
+      "status": 200,
+      "ms": 25,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "balance matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify B INR 30",
+      "method": "GET",
+      "path": "/api/v1/accounts/374/balance",
+      "status": 200,
+      "ms": 30,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "balance matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Receiver sees receipt",
+      "method": "GET",
+      "path": "/api/v1/transactions/281",
+      "status": 200,
+      "ms": 33,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "amount matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Sender history",
+      "method": "GET",
+      "path": "/api/v1/accounts/373/transactions",
+      "status": 200,
+      "ms": 39,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Page structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Save B",
+      "method": "POST",
+      "path": "/api/v1/beneficiaries",
+      "status": 201,
+      "ms": 37,
+      "checks": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Captured payee",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Saved accounts",
+      "method": "GET",
+      "path": "/api/v1/beneficiaries",
+      "status": 200,
+      "ms": 29,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Page structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Remove B",
+      "method": "DELETE",
+      "path": "/api/v1/beneficiaries/28",
+      "status": 204,
+      "ms": 38,
+      "checks": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        },
+        {
+          "name": "No response body",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Customer page",
+      "method": "GET",
+      "path": "/api/v1/admin/customers",
+      "status": 200,
+      "ms": 44,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Page structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Lookup A",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/504",
+      "status": 200,
+      "ms": 21,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "fullName matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Global receipts",
+      "method": "GET",
+      "path": "/api/v1/admin/transactions",
+      "status": 200,
+      "ms": 38,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Page structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Audit trail",
+      "method": "GET",
+      "path": "/api/v1/admin/audit-logs",
+      "status": 200,
+      "ms": 41,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Page structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Overdraft",
+      "method": "POST",
+      "path": "/api/v1/transactions/withdraw",
+      "status": 409,
+      "ms": 29,
+      "checks": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "code matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Customer deposit",
+      "method": "POST",
+      "path": "/api/v1/transactions/deposit",
+      "status": 403,
+      "ms": 20,
+      "checks": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "code matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Missing bearer",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 401,
+      "ms": 9,
+      "checks": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "code matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify A INR 50",
+      "method": "GET",
+      "path": "/api/v1/accounts/373/balance",
+      "status": 200,
+      "ms": 18,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "balance matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set INACTIVE",
+      "method": "PATCH",
+      "path": "/api/v1/admin/accounts/373/status",
+      "status": 200,
+      "ms": 29,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "status matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Suspended debit",
+      "method": "POST",
+      "path": "/api/v1/transactions/withdraw",
+      "status": 409,
+      "ms": 17,
+      "checks": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "code matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify A INR 50",
+      "method": "GET",
+      "path": "/api/v1/accounts/373/balance",
+      "status": 200,
+      "ms": 127,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "balance matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set ACTIVE",
+      "method": "PATCH",
+      "path": "/api/v1/admin/accounts/373/status",
+      "status": 200,
+      "ms": 31,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "status matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Debit after activation",
+      "method": "POST",
+      "path": "/api/v1/transactions/withdraw",
+      "status": 200,
+      "ms": 33,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "amount matches",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify A INR 45",
+      "method": "GET",
+      "path": "/api/v1/accounts/373/balance",
+      "status": 200,
+      "ms": 24,
+      "checks": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "balance matches",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
